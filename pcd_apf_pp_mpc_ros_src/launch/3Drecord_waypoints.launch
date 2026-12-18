@@ -1,0 +1,41 @@
+<?xml version="1.0"?>
+<launch>
+
+    <!-- 清理csv -->
+    <arg name="clear_on_start" default="true"/>
+    <arg name="waypoint_file"  default="$(find stair_navigation)/map_points/stair_waypoints.csv"/>
+    <arg name="pcd_path_pcd" default="/home/pji/map/map_home.pcd"/>
+
+
+    <!-- 启动 Smart Waypoint Recorder 节点 -->
+    <node name="smart_waypoint_recorder3D" pkg="stair_navigation"  type="smart_waypoint_recorder"  output="screen"  clear_params="true">
+
+        <param name="pcd_path"    value="$(arg pcd_path_pcd)"/>
+        <param name="cloud_frame" value="map"/>
+
+        <param name="clear_on_start" value="$(arg clear_on_start)"/>
+
+        <!-- 保存航点的 CSV 文件路径 -->
+        <!-- <param name="file_path" value="/home/gao/ROS/new_dog/src/pcd_apf_pp_mpc_ros_src/map_points/stair_waypoints.csv" /> -->
+        <param name="file_path"      value="$(arg waypoint_file)"/>
+        
+        <!-- 体素降采样大小，默认 0.05 (5cm) -->
+        <param name="leaf_size" value="0.1" />
+        
+        <!-- 高度上限 (切除天花板)，默认 4.0 -->
+        <param name="z_max" value="-0.5" />
+        <!-- 高度下限，默认 -0.5 -->
+        <param name="z_min" value="-20" />
+        
+        <!-- 法线 Z 分量阈值 (滤除墙壁等垂直面)，默认 0.7 -->
+        <param name="normal_z_threshold" value="0.7" />
+
+    </node>
+
+
+    <!-- <node pkg="rviz" type="rviz" name="rviz" args="-d $(find stair_navigation)/map_points/rviz_PCD.rviz" output="screen"/> -->
+
+
+
+
+</launch>

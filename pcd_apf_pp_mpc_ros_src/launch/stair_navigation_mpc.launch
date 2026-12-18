@@ -1,0 +1,35 @@
+<?xml version="1.0"?>
+<launch>
+  <!-- ============== 参数 ============== -->
+  <arg name="waypoint_file" default="$(find stair_navigation)/config/stair_waypoints.csv"/>
+  <arg name="pointcloud_topic" default="/velodyne_points"/>
+  <arg name="rviz" default="true"/>
+  
+
+
+  
+  <!-- ============== 1. Voxblox ESDF Server (Octomap 替代) ============== -->
+  <include file="$(find stair_navigation)/launch/voxblox_esdf.launch">
+    <arg name="pointcloud_topic" value="$(arg pointcloud_topic)"/>
+  </include>
+  
+  <!-- ============== 2. Path Generator ============== -->
+  <node pkg="stair_navigation" type="catmull_rom_path_generator_node"
+        name="catmull_rom_path_generator" output="screen">
+    <rosparam file="$(find stair_navigation)/config/path_generator.yaml"
+              command="load"/>
+    <param name="waypoint_file" value="$(arg waypoint_file)"/>
+  </node>
+  
+  <!-- ============== 3. MPC Tracker ============== -->
+  <node pkg="quadruped_navigation" type="mpc_esdf_tracker_node"
+        name="mpc_esdf_tracker" output="screen">
+    <rosparam file="$(find stair_navigation)/config/tracker.yaml"
+              command="load"/>
+  </node>
+  
+  <!-- ============== 4. RViz ============== -->
+  <node pkg="rviz" type="rviz" name="rviz"
+        args="-d $(find stair_navigation)/config/stair_navigation_voxblox.rviz"
+        if="$(arg rviz)"/>
+</launch>

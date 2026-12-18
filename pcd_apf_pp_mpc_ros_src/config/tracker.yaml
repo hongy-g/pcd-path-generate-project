@@ -1,0 +1,42 @@
+# ============================================================
+#  Safe Pure Pursuit Tracker parameters
+#  (APF + Octomap + Dynamic Lookahead + Decay)
+# ============================================================
+
+# ---------- Core ----------
+lookahead_distance: 0.5       # 基础前视距离 L0 (m)
+safe_radius: 0.4               # 避障斥力作用半径 (m)
+obstacle_check_distance: 0.8   # 前方障碍检查距离 (m)
+obstacle_check_height_min: 0.10 # 障碍最低高度 (m, 相对底盘)
+obstacle_check_height_max: 1.00 # 障碍最高高度 (m)
+step_height_tolerance: 0.20   # 台阶高度容差 (m), 低于此值视为台阶
+k_att: 1.0                    # 引力增益
+k_rep: 0.05                   # 斥力增益
+k_wall: 3.0                   # 虚拟墙恢复力增益
+max_allowed_deviation: 0.25   # 允许偏离轨迹中轴的最大距离 (m)
+virtual_wall_activate_ratio: 0.8  # 80% 偏离时开始介入虚拟墙
+default_velocity: 0.15        # 默认速度 (m/s)
+min_velocity: 0.05            # 最小速度 (m/s)
+max_angular_vel: 0.40         # 最大角速度 (rad/s)
+goal_tolerance: 0.10          # 到达目标阈值 (m)
+control_rate: 50.0            # 控制频率 (Hz)
+use_path_metadata_velocity: true   # 使用上游 metadata 中的速度
+apf_jitter_enabled: true      # 启用 APF 局部极小值扰动
+apf_jitter_magnitude: 0.10    # 扰动幅度
+
+# ---------- Dynamic Lookahead ----------
+# Ld = L0 + kv*v - kc*|curvature| - kd*danger
+dynamic_lookahead_enabled: true
+lookahead_kv: 0.5             # 速度增益 (m·s/m)
+lookahead_kc: 0.10            # 曲率增益 (m·rad)
+lookahead_kd: 0.30            # 危险度增益 (m)
+lookahead_min: 0.20           # 最小前视距离 (m)
+lookahead_max: 1.20           # 最大前视距离 (m)
+
+# ---------- Octomap Probability Decay ----------
+# weight = exp(-dt / tau)
+decay_enabled: true
+decay_tau: 30.0               # 衰减时间常数 (s)
+sensor_range: 5.0             # 假设的传感器有效范围 (m)
+decay_cleanup_period: 5.0     # GC 间隔 (s)
+decay_min_weight: 0.05        # 低于此权重则忽略障碍

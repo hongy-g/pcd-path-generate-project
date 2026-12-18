@@ -1,0 +1,40 @@
+<launch>
+  <!-- ============================================================
+       Two-node architecture: path_generator + tracker (separate processes)
+       Run modes:
+         mode:=both          (default, launch both nodes)
+         mode:=generator     (only path generator)
+         mode:=tracker       (only tracker)
+  ============================================================ -->
+  <arg name="mode" default="both"/>
+
+  <!-- Waypoint CSV file (for path generator) -->
+  <arg name="waypoint_file" default="$(find stair_navigation)/config/stair_waypoints_example.csv"/>
+
+  <!-- ============== Catmull-Rom Path Generator ============== -->
+  <node pkg="stair_navigation" type="catmull_rom_path_generator_node"
+        name="catmull_rom_path_generator" output="screen"
+        if="$(eval mode == 'generator' or mode == 'both')">
+    <rosparam file="$(find stair_navigation)/config/path_generator.yaml"
+              command="load"/>
+    <param name="waypoint_file" value="$(arg waypoint_file)"/>
+  </node>
+
+  <!-- ============== Safe Pure Pursuit Tracker ============== -->
+  <node pkg="stair_navigation" type="safe_pure_pursuit_tracker_node"
+        name="safe_pure_pursuit_tracker" output="screen"
+        if="$(eval mode == 'tracker' or mode == 'both')">
+    <rosparam file="$(find stair_navigation)/config/tracker.yaml"
+              command="load"/>
+  </node>
+
+  <!-- ============== Static TF (optional, for testing) ============== -->
+  <node pkg="tf2_ros" type="static_transform_publisher" name="static_tf_map_odom"
+        args="0 0 0 0 0 0 map odom"/>
+
+  <!-- ============== RViz (optional) ============== -->
+  <arg name="rviz" default="true"/>
+  <node pkg="rviz" type="rviz" name="rviz"
+        args="-d $(find stair_navigation)/config/stair_navigation.rviz"
+        if="$(arg rviz)"/>
+</launch>

@@ -1,0 +1,72 @@
+Panels:
+  - Class: rviz/Displays
+    Name: Displays
+Visualization Manager:
+  Displays:
+    # 坐标系
+    - Class: rviz/TF
+      Name: TF
+      Show Axes: true
+      Show Names: true
+    
+    # 机器人位姿
+    - Class: rviz/Odometry
+      Name: Odometry
+      Topic:
+        Value: /Odometry
+      Keep: 30
+      Position Tolerance: 0.1
+      Angle Tolerance: 0.1
+    
+    # 规划路径
+    - Class: rviz/Path
+      Name: PlannedPath
+      Topic:
+        Value: /planned_3d_path
+      Color: 255; 100; 0
+      Line Style: Lines
+      Line Width: 0.03
+    
+    # 原始航点
+    - Class: rviz/Marker
+      Name: RawWaypoints
+      Topic:
+        Value: /raw_waypoints
+    
+    # ============== Voxblox 可视化 ==============
+    
+    # TSDF 切片 (类似 Octomap 占据)
+    - Class: rviz/Marker
+      Name: TSDF_Slice
+      Topic:
+        Value: /voxblox_tsdf_slice
+      Alpha: 0.5
+    
+    # ESDF 切片 (彩色距离场)
+    - Class: rviz/Marker
+      Name: ESDF_Slice
+      Topic:
+        Value: /voxblox_esdf_slice
+      Alpha: 0.7
+    
+    # 速度指令
+    - Class: rviz/TwistStamped
+      Name: CmdVel
+      Topic:
+        Value: /cmd_vel
+      Arrow Length: 0.5
+    
+    # 步态模式
+    - Class: rviz/String
+      Name: GaitMode
+      Topic:
+        Value: /dog_gait_mode
+
+  Global Options:
+    Background Color: 20; 20; 20
+    Fixed Frame: map
+  Tools:
+    - Class: rviz/MoveCamera
+    - Class: rviz/Interact
+    - Class: rviz/PublishPoint
+      Topic: /clicked_point

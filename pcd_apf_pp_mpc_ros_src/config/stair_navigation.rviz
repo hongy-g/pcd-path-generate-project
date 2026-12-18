@@ -1,0 +1,43 @@
+Panels:
+  - Class: rviz/Displays
+    Name: Displays
+Visualization Manager:
+  Displays:
+    - Class: rviz/TF
+      Name: TF
+      Show Axes: true
+      Show Names: true
+
+    - Class: rviz/Path
+      Name: PlannedPath
+      Topic:
+        Value: /planned_3d_path
+      Color: 255; 100; 0
+      Line Style: Lines
+      Line Width: 0.03
+
+    - Class: rviz/Marker
+      Name: RawWaypoints
+      Topic:
+        Value: /raw_waypoints
+      Color: 255; 0; 0
+
+    - Class: rviz/Odometry
+      Name: Odometry
+      Topic:
+        Value: /Odometry
+      Keep: 10
+
+    - Class: rviz/Octomap
+      Name: Octomap
+      Topic:
+        Value: /octomap_binary
+      Color: 100; 100; 100
+      Alpha: 0.5
+
+  Global Options:
+    Background Color: 20; 20; 20
+    Fixed Frame: map
+  Tools:
+    - Class: rviz/MoveCamera
+    - Class: rviz/Interact

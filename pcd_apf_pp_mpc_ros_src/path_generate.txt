@@ -1,0 +1,11 @@
+# --------------------------------
+source devel/setup.bash
+
+roslaunch stair_navigation 3Drecord_waypoints.launch
+
+
+
+roslaunch stair_navigation 3D_Path_Generator.launch
+
+# 更新路径
+rosservice call /catmull_rom/reload_path

@@ -1,0 +1,62 @@
+<?xml version="1.0"?>
+<launch>
+  <!-- ============== 参数 ============== -->
+  <arg name="pointcloud_topic" default="/velodyne_points"/>
+  <arg name="frame_id" default="map"/>
+  <arg name="voxel_size" default="0.05"/>
+  <arg name="max_distance" default="2.0"/>
+  <arg name="max_ray_length" default="5.0"/>
+  <arg name="use_esdf" default="true"/>
+  <arg name="use_tsdf" default="true"/>
+  
+  
+  <!-- ============== Voxblox TSDF + ESDF Server ============== -->
+  <node pkg="voxblox_ros" type="esdf_server_node" name="voxblox_esdf_server"
+        output="screen">
+    
+    <!-- 输入点云 -->
+    <remap from="pointcloud" to="$(arg pointcloud_topic)"/>
+    
+    <!-- 坐标系 -->
+    <param name="world_frame" value="$(arg frame_id)"/>
+    <param name="sensor_frame" value="velodyne"/>
+    
+    <!-- 体素参数 -->
+    <param name="voxel_size" value="$(arg voxel_size)"/>
+    <param name="voxel_carving_enabled" value="true"/>
+    <param name="min_time_between_msgs_sec" value="0.0"/>
+    
+    <!-- TSDF 更新参数 -->
+    <param name="tsdf_voxel_size" value="$(arg voxel_size)"/>
+    <param name="tsdf_max_ray_length_m" value="$(arg max_ray_length)"/>
+    <param name="tsdf_integration_distance_m" value="2.0"/>
+    <param name="tsdf_truncation_distance_m" value="0.1"/>
+    <param name="tsdf_weighting_mode" value="constant"/>
+    <param name="tsdf_use_weight_dropoff" value="true"/>
+    <param name="tsdf_max_weight" value="10000"/>
+    
+    <!-- ESDF 参数 -->
+    <param name="esdf_voxel_size" value="$(arg voxel_size)"/>
+    <param name="esdf_max_distance_m" value="$(arg max_distance)"/>
+    <param name="esdf_min_distance_m" value="0.0"/>
+    <param name="esdf_default_distance_m" value="$(arg max_distance)"/>
+    <param name="esdf_min_weight" value="1"/>
+    
+    <!-- 可视化参数 -->
+    <param name="publish_tsdf_map" value="$(arg use_tsdf)"/>
+    <param name="publish_esdf_map" value="$(arg use_esdf)"/>
+    <param name="visualize" value="true"/>
+    <param name="slice_level" value="0.3"/>          <!-- 切片高度 (机器人 COM) -->
+    <param name="visualize_slice" value="true"/>     <!-- 发布切片 -->
+    
+    <!-- 输出话题 (latched) -->
+    <remap from="tsdf_map" to="/voxblox_tsdf_map"/>
+    <remap from="esdf_map" to="/voxblox_esdf_map"/>
+    <remap from="tsdf_pointcloud" to="/voxblox_tsdf_pointcloud"/>
+    <remap from="esdf_pointcloud" to="/voxblox_esdf_pointcloud"/>
+    <remap from="tsdf_slice" to="/voxblox_tsdf_slice"/>
+    <remap from="esdf_slice" to="/voxblox_esdf_slice"/>
+    <remap from="occupied_nodes" to="/voxblox_occupied_nodes"/>
+  </node>
+  
+</launch>

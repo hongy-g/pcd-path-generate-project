@@ -1,0 +1,46 @@
+<?xml version="1.0"?>
+<package format="2">
+  <name>stair_navigation</name>
+  <version>0.0.1</version>
+  <description>
+    3D stair navigation package: includes smart waypoint recording, 
+    B/Catmull-Rom spline path generation, and 3D pure pursuit with 
+    OctoMap obstacle avoidance and safety trap protection.
+  </description>
+
+  <!-- One maintainer tag required, multiple allowed, one person per tag -->
+  <maintainer email="user@todo.todo">Your Name</maintainer>
+
+  <!-- One license tag required, multiple allowed, one license per tag -->
+  <license>BSD</license>
+
+  <!-- Author tag (optional, multiple allowed) -->
+  <author email="user@todo.todo">Your Name</author>
+
+  <!-- The build tool dependency -->
+  <buildtool_depend>catkin</buildtool_depend>
+
+  <!-- 
+    Build dependencies (declared in find_package(catkin REQUIRED COMPONENTS ...) 
+    and find_package(PCL/octomap) 
+  -->
+  <depend>roscpp</depend>
+  <depend>rospy</depend>
+  <depend>std_msgs</depend>
+  <depend>geometry_msgs</depend>
+  <depend>sensor_msgs</depend>
+  <depend>nav_msgs</depend>
+  <depend>visualization_msgs</depend>
+  <depend>pcl_ros</depend>
+  <depend>pcl_conversions</depend>
+  <depend>octomap_ros</depend>
+  <depend>octomap_msgs</depend>
+  
+  <!-- System/Third-party dependencies for PCL and OctoMap -->
+  <build_depend>libpcl-all-dev</build_depend>
+  <build_depend>liboctomap-dev</build_depend>
+  
+  <exec_depend>libpcl-all</exec_depend>
+  <exec_depend>liboctomap</exec_depend>
+
+</package>

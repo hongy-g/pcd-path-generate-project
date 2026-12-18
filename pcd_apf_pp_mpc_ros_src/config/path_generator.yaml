@@ -1,0 +1,13 @@
+# ============================================================
+#  Catmull-Rom Path Generator parameters
+# ============================================================
+waypoint_file: "/tmp/stair_waypoints.csv"
+frame_id: "map"
+resolution: 0.05              # 轨迹点间距 (m)
+max_velocity: 0.20            # 最大线速度 (m/s)
+min_velocity: 0.05            # 最小线速度 (m/s)
+max_slope: 0.5236            # 30 deg, 速度衰减到 30% 时的坡度
+curvature_gain: 5.0          # 曲率对速度的影响系数
+marker_scale: 0.10            # RViz 球体大小 (m)
+velocity_smoothing_window: 5  # 速度移动平均窗口 (奇数)
+dedup_threshold: 0.01        # 航点去重阈值 (m)

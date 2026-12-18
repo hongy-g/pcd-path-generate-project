@@ -1,0 +1,30 @@
+<launch>
+  
+  <arg name="mode" default="generator"/>
+  
+  <!-- generator 模式不清空  //  CSV,record/both 模式 = true 清空  -->
+  <arg name="clear_csv" default="$(eval mode == 'record' or mode == 'both')"/>
+  <arg name="waypoint_file" default="$(find stair_navigation)/map_points/stair_waypoints.csv"/>
+  <arg name="pcd_path_pcd" default="/home/pji/map/map_home.pcd"/>
+
+
+  <include file="$(find stair_navigation)/launch/3Drecord_waypoints.launch">
+    <arg name="clear_on_start" value="$(arg clear_csv)"/>
+    <arg name="waypoint_file"  value="$(arg waypoint_file)"/>
+    <param name="pcd_path"    value="$(arg pcd_path_pcd)"/>
+  </include>
+
+
+    
+  <!-- ============== Catmull-Rom Path Generator ============== -->
+    <node pkg="stair_navigation" type="path_generator" name="path_generator_3D" output="screen"
+            if="$(eval mode == 'generator' or mode == 'both')">
+        <rosparam file="$(find stair_navigation)/config/path_generator.yaml" command="load"/>
+
+        <param name="waypoint_file" value="$(arg waypoint_file)"/>
+
+    </node>
+
+ 
+
+</launch>
